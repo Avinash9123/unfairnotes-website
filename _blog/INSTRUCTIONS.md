@@ -39,5 +39,7 @@ Site: https://unfairnotes.online (GitHub Pages, branch main). Reader: a manager,
 - If push is refused (403), use Claude in Chrome if it is connected and signed in to GitHub: upload the changed files at github.com/Avinash9123/unfairnotes-website/upload/main/<folder> for blog, img/blog, _blog/posts, and the root for sitemap.xml. Do not sign in, change settings or install anything. If Chrome isn't available either, send the posts as a zip with SendUserFile and say clearly that they are NOT live and why.
 - Wait 2-3 minutes, then check that every new URL and https://unfairnotes.online/blog/ return 200 over https with the new title.
 
+- Once the pages are confirmed live, run `python3 _blog/indexnow.py` (200 or 202 is a success). If it fails, mention it and carry on.
+
 ## 7. Report (one short SendUserMessage)
 Live links with title and keyword, anything skipped and why, credits left, and any problem the owner must fix. Say "live" only for URLs you checked.

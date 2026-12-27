@@ -65,7 +65,7 @@ def shell(path,title,desc,main,ld,image='img/share.jpg',kind='website',index=Tru
     h=T; canon=BASE+path; a,rest=h.split('<main id="main">',1); foot=rest.split('</main>',1)[1]
     a=re.sub(r'<title>.*?</title>',lambda _:f'<title>{e(title)}</title>',a); a=re.sub(r'<meta name="claude:search"[^>]*>\n?','',a)
     a=re.sub(r'<meta name="description"[^>]*>',lambda _:f'<meta name="description" content="{e(desc)}">',a)
-    a=re.sub(r'<link rel="canonical".*?<meta name="twitter:card"[^>]*>',lambda _:f'<link rel="canonical" href="{canon}"><meta property="og:type" content="{kind}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{BASE}{image}"><meta name="twitter:card" content="summary_large_image">',a,flags=re.S)
+    a=re.sub(r'<link rel="canonical".*?<meta name="twitter:card"[^>]*>',lambda _:f'<link rel="canonical" href="{canon}"><meta property="og:site_name" content="Unfair Notes"><meta property="og:type" content="{kind}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{BASE}{image}"><meta name="twitter:card" content="summary_large_image">',a,flags=re.S)
     a=re.sub(r' aria-current="?page"?','',a); a=re.sub(r'(<a href="/?blog/")',r'\1 aria-current="page"',a)
     a=a.replace('</head>',f'<script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>\n</head>')
     foot=foot.replace('Cover art and narration were made with AI tools.','Articles, cover art and narration are made with AI tools.')
@@ -81,8 +81,8 @@ def tables(b):
 def cards(ps): return '<ul class="guides">'+''.join(f'<li><a href="/blog/{p["slug"]}.html"><img src="/img/blog/{p["slug"]}.jpg" width="1200" height="675" loading="lazy" alt=""><h3>{e(p["title"])}</h3><p>{e(p["lead"])}</p></a></li>' for p in ps)+'</ul>'
 def render(ps):
     for m in ps:
-        s=m['slug']; name,line,col=PACKS[m['pack']]; rel=[o for o in ps if o['slug']!=s]; rel=sorted(rel,key=lambda o:o['pack']!=m['pack'])[:3]
-        ld={'@context':'https://schema.org','@graph':[{'@type':'BlogPosting','headline':m['title'],'description':m['description'],'datePublished':m['date'],'dateModified':m.get('updated',m['date']),'image':f'{BASE}img/blog/{s}.jpg','mainEntityOfPage':f'{BASE}blog/{s}.html','author':{'@type':'Organization','name':'Unfair Notes','url':BASE},'publisher':{'@type':'Organization','name':'Unfair Notes','url':BASE}},
+        s=m['slug']; name,line,col=PACKS[m['pack']]; i=ps.index(m); ring=ps[i+1:]+ps[:i]; rel=([o for o in ring if o['pack']==m['pack']][:1]+[o for o in ring if o['pack']!=m['pack']])[:3]
+        ld={'@context':'https://schema.org','@graph':[{'@type':'BlogPosting','headline':m['title'],'description':m['description'],'datePublished':m['date'],'dateModified':m.get('updated',m['date']),'image':f'{BASE}img/blog/{s}.jpg','mainEntityOfPage':f'{BASE}blog/{s}.html','author':{'@type':'Organization','name':'Unfair Notes','url':BASE},'publisher':{'@type':'Organization','name':'Unfair Notes','url':BASE,'logo':{'@type':'ImageObject','url':BASE+'img/icon-512.png'}}},
           {'@type':'FAQPage','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':txt(a)}} for q,a in m['faq']]},
           {'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Blog','item':BASE+'blog/'},{'@type':'ListItem','position':2,'name':m['title'],'item':f'{BASE}blog/{s}.html'}]}]}
         faq='<h2>Common questions</h2><div class="faq">'+''.join(f'<details><summary>{e(q)}</summary><p>{a}</p></details>' for q,a in m['faq'])+'</div>'
@@ -96,7 +96,7 @@ def render(ps):
     for i in range(pages):
         pth='blog/' if i==0 else f'blog/page-{i+1}.html'
         nav='' if pages==1 else '<p class="pages">'+' '.join(f'<a href="/blog/{"" if j==0 else f"page-{j+1}.html"}"{" aria-current=%spage%s"%(chr(34),chr(34)) if j==i else ""}>{j+1}</a>' for j in range(pages))+'</p>'
-        shell(pth,'Business Blog: Sales, Ads, SEO and Management | Unfair Notes' if i==0 else f'Business blog, page {i+1} | Unfair Notes','Practical articles on pitching, ads, SEO and AI search, cold outreach, dashboards, communication, design and social media.',f'<section class="band"><div class="wrap"><div class="head"><h1>Blog</h1><p class="lead">One question per article, answered with an example you can copy.</p></div>{cards(ps[i*N:(i+1)*N])}{nav}</div></section>',{'@context':'https://schema.org','@type':'Blog','name':'Unfair Notes blog','url':BASE+'blog/'})
+        shell(pth,'Business Blog: Sales, Ads, SEO and Management | Unfair Notes' if i==0 else f'Business blog, page {i+1} | Unfair Notes','Practical articles on pitching, ads, SEO and AI search, cold outreach, dashboards, communication, design and social media.',f'<section class="band"><div class="wrap"><div class="head"><h1>Business blog</h1><p class="lead">One question per article, answered with an example you can copy.</p></div>{cards(ps[i*N:(i+1)*N])}{nav}</div></section>',{'@context':'https://schema.org','@type':'Blog','name':'Unfair Notes blog','url':BASE+'blog/'})
     sm=S/'sitemap.xml'; x=re.sub(r'  <url><loc>[^<]*/blog/.*?</url>\n','',sm.read_text())
     add=''.join(f'  <url><loc>{BASE}{p}</loc><lastmod>{d}</lastmod></url>\n' for p,d in ([('blog/',ps[0]['date'])] if ps else [])+[(f'blog/{m["slug"]}.html',m.get('updated',m['date'])) for m in ps])
     sm.write_text(x.replace('</urlset>',add+'</urlset>'))

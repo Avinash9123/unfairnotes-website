@@ -98,3 +98,5 @@ footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px}footer 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* blog */
 .post>*{min-width:0}.post .shot{width:100%;border-radius:10px;box-shadow:0 0 0 2px var(--ink);margin-block:8px}.post h3{margin-top:14px}.post .say{background:var(--hi);padding:14px 18px;border-radius:8px}.post li{max-width:62ch}.pages{display:flex;flex-wrap:wrap;gap:8px;margin-top:40px}.pages a{min-width:44px;min-height:44px;display:grid;place-items:center;border-radius:22px;text-decoration:none;box-shadow:inset 0 0 0 1.5px var(--ink)}.pages a[aria-current]{background:var(--hi);font-weight:700}
+/* Centre articles, and let text run as wide as tables */
+article.prose{max-width:760px;margin-inline:auto}article.prose p,article.prose li{max-width:none}
