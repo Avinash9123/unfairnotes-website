@@ -18,6 +18,7 @@ Site: https://unfairnotes.online (GitHub Pages, branch main). Reader: a manager,
 - 1,900 to 2,800 words (aim for about 2,000 in the body), after the humanizer pass.
 - Body only: p, h2, h3, ul, ol, li, table (with thead, tbody, th/td), b, a, and `<p class="say">` for a line to say or copy. No h1, no inline styles. Straight quotes. No em dashes.
 - Answer the question in the first 100 words. Then vary the shape: these must not all be "X tips" lists or share the same headings. Look at the last 10 posts and do something different.
+- On-page SEO: put the main keyword naturally in one h2, and use 2-4 real variations from keywords.py (such as example, template, per day) in other headings or the text, only where the section truly covers them. Link in the text to at least one other blog post, and add a link to the new post inside one older related post. Never repeat a phrase just to raise its count.
 - Include when the advice does NOT apply. Link 3+ internal pages with root paths such as `/first-pitch.html` or `/blog/<slug>.html`.
 - Run the humanizer skill (`humanizer:humanizer`) on each full draft, blog post mode, full pass, and apply its result. If the skill isn't available, apply the same idea by hand and say so in the report.
 - The posts are written by AI and published under the brand. Never invent first-person experience, clients, colleagues, case studies, testimonials, credentials or a named author. "You" is fine; "a client of mine" is not. This overrides any humanizer advice to add personal stories. Keep the footer line about AI tools.

@@ -32,6 +32,8 @@ def check(m,allp):
     if kw not in head: E.append('keyword not near the start')
     if low.count(kw)>12: E.append('keyword stuffed')
     if m['pack'] not in PACKS: E.append('unknown pack')
+    if not any(kw in txt(x).lower() for x in re.findall(r'<h2>(.*?)</h2>',b,re.S)): E.append('main keyword not in any h2')
+    if len(allp)>1 and not re.search(r'href="/blog/[^"]+\.html',b): E.append('needs a link to another blog post in the text')
     if b.count('<h2')<5: E.append('needs 5+ h2 sections')
     if '<h1' in b or '<script' in b or 'style=' in b: E.append('body has h1, script or inline style')
     if not re.search('<table|<ol|class="say"',b): E.append('needs a table, steps or worked script')

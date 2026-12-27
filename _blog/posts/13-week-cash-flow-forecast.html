@@ -1,7 +1,7 @@
 <p>A 13 week cash flow forecast is a table with one row for each of the next 13 weeks. Each row shows the cash you start with, the money you expect to arrive, the money that has to go out, and what's left on Friday. You build it from your bank balance and a list of dates. It ignores profit completely. Its job is to show you the week when you'll run short while there's still time to do something about it.</p>
 <p>A basic one takes an afternoon and an ordinary spreadsheet. Here is a full example, then the same company with one invoice paid three weeks late, which is where the exercise earns its keep.</p>
 
-<h2>Thirteen weeks on one page</h2>
+<h2>13 week cash flow forecast example</h2>
 <p>The company is invented: a 12-person packaging supplier with 400 in the bank. The figures are in thousands, in whatever currency you use. Regular supplier payments and software cost 50 a week. Rent is 60 a month, paid in weeks 1, 5 and 9. Wages are 240 at each month end, an insurance bill of 45 falls in week 6 and a tax payment of 90 in week 8.</p>
 <table><thead><tr><th>Week</th><th>Start</th><th>Money in</th><th>Money out</th><th>End</th><th>What's unusual</th></tr></thead><tbody>
 <tr><th>1</th><td>400</td><td>120</td><td>110</td><td>410</td><td>Rent</td></tr>
@@ -32,10 +32,18 @@
 <p>By week 9 the company is back to exactly where it would have been. For a few days in week 8, though, it's 125 short on the day wages and tax are due. The business is sound and it still can't pay its people on time.</p>
 <p>Late payment is common enough that you should plan for it. In the UAE, trade insurer Atradius reported in July 2026 that <a href="https://atradius.de/newsroom/reports/b2b-payment-practices-trends-in-united-arab-emirates-2026">roughly two in five business invoices</a> are settled late. QuickBooks, using surveys that cover the US and a few other countries, found that <a href="https://quickbooks.intuit.com/r/small-business-data/small-business-late-payments-report-2026/">59% of small businesses</a> had invoices more than 30 days overdue.</p>
 
-<h2>Building yours, line by line</h2>
+<h2>Free Excel template</h2>
+<p>You can <a href="/files/13-week-cash-flow-forecast-template.xlsx">download the 13 week cash flow template</a> (.xlsx, no sign-up). It opens in Excel and Google Sheets. One sheet is blank and one holds the example above, with a row that finds your lowest week for you. If you'd rather build your own, three formulas do all the work, assuming week 1 is in row 2:</p>
+<table><thead><tr><th>Cell</th><th>Formula</th><th>What it does</th></tr></thead><tbody>
+<tr><th>E2, copied down to E14</th><td>=B2+C2-D2</td><td>Start plus money in, minus money out</td></tr>
+<tr><th>B3, copied down to B14</th><td>=E2</td><td>Last week's end becomes this week's start</td></tr>
+<tr><th>Any empty cell</th><td>=MIN(E2:E14)</td><td>Your lowest balance in the 13 weeks</td></tr>
+</tbody></table>
+
+<h2>How to build a 13 week cash flow forecast</h2>
 <ol>
 <li>Write down today's bank balance. Use the bank's figure, and take off any payments you've sent that haven't cleared.</li>
-<li>List the money that must go out, starting with dates you can't move: wages, rent, loan repayments, tax. Then regular suppliers. Then one-off items such as insurance, licences and annual software.</li>
+<li>List the money that must go out, starting with dates you can't move: wages, rent, loan repayments, tax. Then regular suppliers. Then one-off items such as insurance, licences and annual software. If you advertise, use the monthly ceiling, because a <a href="/blog/google-ads-budget.html">Google Ads budget</a> can charge double on a single day.</li>
 <li>List every unpaid invoice with the date you expect the money. Use the customer's habits instead of your terms. If your invoice says 30 days and they always take 47, write 47.</li>
 <li>Add sales you haven't invoiced yet, but only orders that are agreed. Leave hopes out, or keep them in a separate row that isn't counted.</li>
 <li>Put each item in its week, and let each week's closing balance become the next week's opening balance.</li>
@@ -75,7 +83,7 @@
 </ul>
 <p>Tax dates depend on your registration and your country. Ask your accountant for the next 13 weeks of them in one message, and copy them straight in.</p>
 
-<h2>Fifteen minutes every Monday</h2>
+<h2>Keep it rolling: fifteen minutes every Monday</h2>
 <p>A forecast that's never updated is worth nothing by week 3. Pick one time each week and do the same four things.</p>
 <ol>
 <li>Replace last week's guesses with what really happened.</li>
