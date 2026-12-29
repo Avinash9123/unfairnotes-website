@@ -44,3 +44,4 @@ Site: https://unfairnotes.online (GitHub Pages, branch main). Reader: a manager,
 
 ## 7. Report (one short SendUserMessage)
 Live links with title and keyword, anything skipped and why, credits left, and any problem the owner must fix. Say "live" only for URLs you checked.
+- After any change in `css/` or `js/` (prices included), run `python3 _blog/stamp.py` before publishing. Without it, returning visitors see the old file for up to 10 minutes.
