@@ -1,0 +1,94 @@
+<p>To improve email deliverability, work in this order. Prove the mail is yours with three DNS records. Stop writing to people who don't want it, so that fewer than one in a thousand marks it as spam. Then raise your volume slowly. Subject lines and clever wording come a long way after those three, whatever you've been told about the word "free".</p>
+<p>The order matters because each step hides behind the one before it. You can't tell whether people dislike your emails while half of them are failing an identity check.</p>
+
+<h2>First, find out how bad it is</h2>
+<p>You don't need a paid checker for this. Make free accounts at Gmail, Outlook and Yahoo if you don't have them, send your normal email to all three, and note where each one lands. Then, in Gmail, open the message, choose "Show original" from the three-dot menu, and look for three words near the top: SPF, DKIM and DMARC. Each should say PASS.</p>
+<p>Your own test accounts will flatter you a little, since you've probably opened your own mail before. It's still a better guide than your open rate, because an email in the spam folder looks the same in your reports as one that got ignored.</p>
+<p>For comparison, Validity sells deliverability tools and tests a lot of mail. In its <a href="https://www.validity.com/wp-content/uploads/2026/03/2026-Benchmark-Report.pdf" rel="nofollow noopener">2026 benchmark</a>, 87.2% of marketing emails sent during 2025 reached the inbox, 6.6% went to spam and 6.1% vanished without a trace. Microsoft was the hardest of the big four.</p>
+<table><thead><tr><th>Mailbox</th><th>Inbox</th><th>Spam</th><th>Missing</th></tr></thead><tbody>
+<tr><th>Gmail</th><td>89.8%</td><td>6.4%</td><td>3.8%</td></tr>
+<tr><th>Yahoo</th><td>87.3%</td><td>6.4%</td><td>6.3%</td></tr>
+<tr><th>Apple</th><td>82.0%</td><td>10.8%</td><td>7.2%</td></tr>
+<tr><th>Microsoft</th><td>77.4%</td><td>15.1%</td><td>7.5%</td></tr>
+</tbody></table>
+<p>So if your test lands in Gmail and misses in Outlook, you're in ordinary company. If it misses in all three, start with the next section.</p>
+
+<h2>How to improve email deliverability with three DNS records</h2>
+<p>These are lines of text added wherever your domain name is managed, which might be GoDaddy, Cloudflare or the agency that built your site. Suppose you own example.com, use Google Workspace for normal mail and send a newsletter through a separate tool.</p>
+<table><thead><tr><th>Record</th><th>What it tells Gmail</th><th>Example</th></tr></thead><tbody>
+<tr><th>SPF</th><td>These services are allowed to send for me</td><td>v=spf1 include:_spf.google.com include:spf.newslettertool.example ~all</td></tr>
+<tr><th>DKIM</th><td>This message was signed by me and nobody changed it</td><td>A long key. Each sending tool gives you its own to paste in</td></tr>
+<tr><th>DMARC</th><td>What to do if the other two fail, and where to send me reports</td><td>v=DMARC1; p=none; rua=mailto:dmarc@example.com</td></tr>
+</tbody></table>
+<p>The most common SPF mistake is having two. You set one up for Google, then a year later the newsletter tool's instructions say "add this record", and you do. A domain <a href="https://knowledge.workspace.google.com/admin/security/about-spf-records" rel="nofollow noopener">can have only one SPF record</a>, so join them into a single line, as in the example. Keep it to ten lookups or fewer as well. Tools you stopped paying for two years ago may still be using some up.</p>
+<p>With DKIM, people do it for Google and forget the other tools. Make a list of everything that sends mail in your name: the newsletter, invoices, the booking system, the CRM, the contact form. Each needs its own key.</p>
+<p>For DMARC, Google suggests waiting at least 48 hours after the first two, then <a href="https://knowledge.workspace.google.com/admin/security/recommended-dmarc-rollout" rel="nofollow noopener">starting with p=none</a>, which changes nothing and only sends you reports. After a week with no surprises, move to p=quarantine for a small share of mail and raise it over time. Don't jump to p=reject on day one, because if you've forgotten the invoicing tool, your invoices will simply stop arriving.</p>
+
+<h2>Passing the check and still failing it</h2>
+<p>This one catches people who did everything above. Your newsletter tool sends the mail from its own address behind the scenes, so SPF passes, but for the tool's domain. The reader sees example.com in the From line. The two don't match, and DMARC wants a match with <a href="https://support.google.com/mail/answer/14229414?hl=en" rel="nofollow noopener">at least one of SPF or DKIM</a>.</p>
+<p>In "Show original" it looks like this: SPF pass, DKIM pass, DMARC fail. The fix is nearly always inside the sending tool, under a name like "authenticate your domain" or "custom sending domain". It gives you two or three records to add. Once they're in, the tool signs as you.</p>
+
+<h2>Three complaints in a thousand is the limit</h2>
+<p>Google tells every sender to keep the share of people who press "Report spam" <a href="https://support.google.com/mail/answer/81126?hl=en" rel="nofollow noopener">under 0.1%, and never to reach 0.3%</a>. Yahoo sets the <a href="https://senders.yahooinc.com/best-practices" rel="nofollow noopener">same 0.3% ceiling</a> and counts it only against mail that reached the inbox. Percentages this small are hard to feel, so here it is in people.</p>
+<table><thead><tr><th>Emails reaching the inbox</th><th>Complaints at 0.1%</th><th>Complaints at 0.3%</th></tr></thead><tbody>
+<tr><th>300</th><td>Less than 1</td><td>1</td></tr>
+<tr><th>1,000</th><td>1</td><td>3</td></tr>
+<tr><th>5,000</th><td>5</td><td>15</td></tr>
+<tr><th>20,000</th><td>20</td><td>60</td></tr>
+</tbody></table>
+<p>One annoyed person in 300 puts you on the line. For a small list, that means who you write to counts for much more than what you write.</p>
+<p>People press the button when they don't remember you, or can't find the way out. So:</p>
+<ul>
+<li>Make unsubscribing easier than complaining. A visible link, one click, no login. Bulk senders must offer <a href="https://support.google.com/mail/answer/81126?hl=en" rel="nofollow noopener">one-click unsubscribe</a> in marketing mail, and Yahoo wants requests handled within two days.</li>
+<li>Remind people why they're hearing from you, in the first line. "You asked for our price list in October" is enough.</li>
+<li>Stop mailing people who haven't opened, clicked or bought in six months or so. Ask once whether they want to stay, then let them go.</li>
+<li>Don't buy a list. Somebody on it will complain, and one in 300 is all it takes.</li>
+<li>Never add "Re:" to an email that isn't a reply. Google's rules name that trick specifically, and readers hate it.</li>
+</ul>
+
+<h2>Are you a "bulk sender"?</h2>
+<p>Many articles tell small businesses to ignore the stricter rules because they start at 5,000 emails a day. That's roughly true, with two catches. Google counts mail to personal Gmail accounts from your whole domain together, so the shop's newsletter and the booking system's reminders add up, even on different subdomains. And if you cross the line <a href="https://support.google.com/mail/answer/14229414?hl=en" rel="nofollow noopener">even once, you're a bulk sender for good</a>. One enthusiastic Diwali or Black Friday campaign can do it.</p>
+<table><thead><tr><th>Google's rule</th><th>Everyone</th><th>5,000 a day or more</th></tr></thead><tbody>
+<tr><th>SPF or DKIM</th><td>One of them</td><td>Both</td></tr>
+<tr><th>DMARC record</th><td>Not required</td><td>Required (p=none is fine)</td></tr>
+<tr><th>Spam complaints under 0.3%</th><td>Yes</td><td>Yes</td></tr>
+<tr><th>One-click unsubscribe in marketing mail</th><td>Good idea</td><td>Required</td></tr>
+</tbody></table>
+<p>Do all four whatever your size. They take an afternoon, and Google has been rejecting more mail that breaks the rules since November 2025.</p>
+
+<h2>Increase your volume slowly</h2>
+<p>A new domain that sends 3,000 emails in its first week looks like a spammer, because that's what spammers do. Google advises starting with your most engaged people, sending at a steady rate and not doubling overnight. It doesn't publish a schedule, so treat this one as an illustration for a list of 4,000:</p>
+<table><thead><tr><th>Week</th><th>Send to</th><th>Emails that week</th></tr></thead><tbody>
+<tr><th>1</th><td>Customers from the last 30 days</td><td>300</td></tr>
+<tr><th>2</th><td>Customers from the last 90 days</td><td>500</td></tr>
+<tr><th>3</th><td>Anyone who opened or bought in six months</td><td>900</td></tr>
+<tr><th>4</th><td>The same people plus recent sign-ups</td><td>1,500</td></tr>
+<tr><th>5 onwards</th><td>Everyone who has shown any interest</td><td>Up to 2,500</td></tr>
+</tbody></table>
+<p>The remaining 1,500 have done nothing for a year. Leaving them out will do more for you than any tool that promises to warm up your address.</p>
+<p>Cold email is harder again, as nobody on the list asked for it. Keep it to a few dozen well-chosen people a day, sent one by one from a normal mailbox. The <a href="/cold-open.html">Cold Open page</a> has a free note on what to say, and after a silence, two messages from our guide to the <a href="/blog/follow-up-email-after-no-response.html">follow up email after no response</a> are plenty.</p>
+
+<h2>How to check email deliverability every month</h2>
+<p>Google's free Postmaster Tools shows your complaint rate and whether you meet each rule. You prove you own the domain with one more DNS record, then wait. Three things to know before you rely on it:</p>
+<ul>
+<li>On days when you send little mail, <a href="https://support.google.com/mail/answer/14668346?hl=en" rel="nofollow noopener">it may show nothing</a>. A blank chart isn't a problem.</li>
+<li>Mail that Gmail filtered to spam by itself doesn't count as a complaint. So a low complaint rate can sit on top of a serious problem, which is why you still send test emails.</li>
+<li>After a fix, the compliance page can take up to seven days to change.</li>
+</ul>
+<p>Put five minutes in the diary on the first of the month: send to your three test accounts, look at Postmaster, and count bounces.</p>
+
+<h2>Match the symptom to the fix</h2>
+<table><thead><tr><th>What you see</th><th>Likely cause</th><th>Do this</th></tr></thead><tbody>
+<tr><th>Newsletter in spam, normal mail fine</th><td>The newsletter tool isn't signing as you</td><td>Set up its custom sending domain</td></tr>
+<tr><th>Bounce with code 550 5.7.515</th><td>Outlook.com <a href="https://learn.microsoft.com/en-us/answers/questions/5533131/how-to-fix-a-550-5-7-515-access-denied-error" rel="nofollow noopener">rejecting mail that fails SPF, DKIM or DMARC</a></td><td>Fix whichever says fail in "Show original"</td></tr>
+<tr><th>Fine for months, then a sudden drop</th><td>A big send to an old list, or a new tool nobody authenticated</td><td>Stop bulk mail for a week, then restart with recent customers</td></tr>
+<tr><th>Everything passes, still in spam</th><td>People are ignoring or reporting you</td><td>Cut the list hard before you touch the wording</td></tr>
+<tr><th>One big client never receives anything</th><td>Their company's own filter</td><td>Phone them and ask their IT team to allow your domain</td></tr>
+</tbody></table>
+<p>In India and the UAE there's often another cause, which is that nobody knows who controls the DNS. A cousin or an agency registered the domain in 2016 and has since moved on. Find the login before you need it. This is the message to send:</p>
+<p class="say">Could you give me admin access to the DNS for our domain, or add me as a user? We need to add three records for email this week, and I'd like us to hold the login from now on.</p>
+
+<h2>When this isn't your problem</h2>
+<p>If you send 20 personal emails a day and people reply, leave it alone once SPF and DKIM pass. If your mail arrives and gets ignored, that's a writing problem or a wrong-person problem, and no DNS record will help. Try another route, such as a <a href="/blog/linkedin-outreach-message.html">LinkedIn outreach message</a>, or ask the customer whether they'd prefer WhatsApp.</p>
+<p>Google's sender rules also cover only personal Gmail addresses. Mail to a company that uses Google Workspace goes through that company's own settings, so two people with "Gmail" on their phones can get different treatment.</p>
+<p>Start with the "Show original" check. It takes two minutes, and it'll tell you whether your week starts with DNS records or with a shorter list.</p>

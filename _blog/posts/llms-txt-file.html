@@ -1,0 +1,96 @@
+<p>An llms.txt file is a short page of plain text, kept at yoursite.com/llms.txt, that tells AI tools what your site is about and which pages matter. Google says its search ignores the file. When one SEO company checked about 38,000 of them, 97% hadn't been opened once in a month. If you run a shop, a clinic or an agency, you can skip it.</p>
+<p>There is one group who may well want one, though: companies whose customers use AI coding tools to read technical documents. If that's you, there's a sample further down with every line explained. If it isn't, the last section has a better use for the half hour.</p>
+
+<h2>What is an llms.txt file supposed to do?</h2>
+<p>Web pages are full of menus, pop-ups and code that a language model has to wade through. The people behind <a href="https://llmstxt.org/" rel="nofollow noopener">the llms.txt proposal</a> suggested a tidy alternative: a hand-picked list of your best pages, written in Markdown, that an AI tool can read when it needs to understand your site.</p>
+<p>It's easy to confuse with two older files that live in the same place.</p>
+<table><thead><tr><th>File</th><th>What it says</th><th>Who reliably reads it</th></tr></thead><tbody>
+<tr><th>robots.txt</th><td>Which parts of the site a crawler may visit</td><td>Search engines and the large AI companies' crawlers</td></tr>
+<tr><th>sitemap.xml</th><td>Every page you'd like indexed</td><td>Search engines</td></tr>
+<tr><th>llms.txt</th><td>What the site is, and the handful of pages worth reading</td><td>Hardly anyone, so far</td></tr>
+</tbody></table>
+<p>Be clear about the difference between the first and the last. If you want to keep AI companies away from your pages, llms.txt does nothing at all. That's a job for robots.txt, and our article on <a href="/blog/how-to-rank-in-chatgpt.html">how to rank in ChatGPT</a> covers which names to allow and which to refuse.</p>
+
+<h2>Who reads llms.txt files? One month of evidence</h2>
+<p>Ahrefs, which sells SEO software, looked at 137,210 websites that had visitors in May 2026. About 38,000 had a valid llms.txt. Then it <a href="https://ahrefs.com/blog/llmstxt-study/" rel="nofollow noopener">counted who opened them</a>.</p>
+<p>For 97% of the files, nobody did. That includes people as well as robots. The other 3%, about 1,100 sites, shared roughly 22,000 visits, and this is who made them:</p>
+<table><thead><tr><th>Visitor</th><th>Share of visits</th></tr></thead><tbody>
+<tr><th>SEO audit tools, Ahrefs' own included</th><td>21.7%</td></tr>
+<tr><th>General web crawlers such as Googlebot</th><td>13.1%</td></tr>
+<tr><th>Tools that detect what a site is built with</th><td>11.6%</td></tr>
+<tr><th>AI agents, including coding agents</th><td>10.5%</td></tr>
+<tr><th>AI training crawlers</th><td>5.3%</td></tr>
+<tr><th>AI assistants fetching a page for a user</th><td>2.5%</td></tr>
+<tr><th>Crawlers that feed AI search answers</th><td>1.1%</td></tr>
+</tbody></table>
+<p>Look at the last row. Those are the visitors most people have in mind when they add the file, and they made 233 visits between them, across every site in the study, in a month. More of the reading was done by software checking whether you have the file.</p>
+<p>One more detail settles a common worry. AI crawlers never asked for an llms.txt on sites that didn't have one. Nobody is knocking on the door and marking you down for not answering.</p>
+<p>The study has limits, and Ahrefs says so. Its customers care about SEO more than most site owners do, so 28% having the file is probably higher than the web at large. SE Ranking found it on <a href="https://www.searchenginejournal.com/llms-txt-shows-no-clear-effect-on-ai-citations-based-on-300k-domains/561542/" rel="nofollow noopener">about 10% of 300,000 domains</a>. And one month is one month. It could look different by next summer.</p>
+
+<h2>Does it get you mentioned in AI answers?</h2>
+<p>SE Ranking tested that directly. It compared how often sites with and without the file were cited by the main AI assistants, and found no connection. When it built a model to predict citations, the model became more accurate after llms.txt was taken out of it, so knowing about the file was worse than useless.</p>
+<p>Google has been unusually plain about its own products. Its guide to AI features in Search, last updated on 2 December 2026, says you don't need new machine-readable files or Markdown versions, and that <a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" rel="nofollow noopener">Search ignores llms.txt</a>, so having one neither helps nor hurts. The same page says you don't need to chop your writing into tiny pieces for AI or write in a special style for it.</p>
+
+<h2>Then why does a Google tool check for it?</h2>
+<p>This is where most of the confusion comes from. Lighthouse, the page checker built into Chrome, has a section on how well a site works for AI agents, and <a href="https://developer.chrome.com/docs/lighthouse/agentic-browsing/llms-txt" rel="nofollow noopener">llms.txt is one of the things it looks at</a>. Somebody runs a report, sees the name and concludes that Google wants the file.</p>
+<p>Read the small print and the two positions fit together. Lighthouse complains only if your server throws an error when it asks for the file. If the file simply isn't there, the check is marked "not applicable", because having one is optional. Lighthouse is also looking at agents, meaning software that visits a site to get something done. Search rankings are a separate matter.</p>
+<p>So if an SEO report lists "missing llms.txt" as a fault, ask the sender this:</p>
+<p class="say">Which AI product reads this file, and can you show me a visit from it in our server logs?</p>
+<p>You may get a good answer. If you get "it's best practice", you've learned something about the rest of the report too.</p>
+
+<h2>Do you need one? A quick way to decide</h2>
+<table><thead><tr><th>Your site</th><th>Worth doing?</th><th>Reason</th></tr></thead><tbody>
+<tr><th>Software with an API or developer documents</th><td>Yes, probably</td><td>Coding agents were among the busiest AI visitors in the Ahrefs data</td></tr>
+<tr><th>Product with a long help centre</th><td>Maybe</td><td>Useful if your own support bot, or your customers' tools, can be pointed at it</td></tr>
+<tr><th>Online shop</th><td>No</td><td>Prices and stock change daily, and the file would go out of date</td></tr>
+<tr><th>Clinic, restaurant, agency, consultant</th><td>No</td><td>You have ten pages. Any machine can read ten pages</td></tr>
+<tr><th>Site builder already made one for you</th><td>Leave it, but read it</td><td>It's harmless if it's accurate</td></tr>
+</tbody></table>
+<p>Even the first row comes with a caution. The study counted visits, and nobody has shown that agents do better work after reading the file. For a software company it's a cheap bet, and no more than that.</p>
+
+<h2>How to create an llms.txt file</h2>
+<p>You need a text editor and about 20 minutes. The format has one compulsory line, the name of your site after a # sign. Everything else is optional. Here's a sample for an invented company that makes appointment software, one line per row.</p>
+<table><thead><tr><th>Type this</th><th>What it's for</th></tr></thead><tbody>
+<tr><th># Example Booking</th><td>Your name. The only line you must have</td></tr>
+<tr><th>&gt; Appointment software for clinics and salons in India and the UAE. Bookings, reminders and deposits, with a public API.</th><td>A one-sentence summary after a &gt; sign</td></tr>
+<tr><th>Prices are on the pricing page and change often. Don't quote them from this file.</th><td>Plain notes a reader needs before the links</td></tr>
+<tr><th>## Developer documents</th><td>A section heading, with ## in front</td></tr>
+<tr><th>- [API quick start](https://example.com/docs/start.md): make a first booking in five calls</th><td>A link, then a colon, then why it's worth opening</td></tr>
+<tr><th>- [Errors](https://example.com/docs/errors.md): every error code and what to do about it</th><td>Another. Link to Markdown versions if you have them</td></tr>
+<tr><th>## For customers</th><td>A second section</td></tr>
+<tr><th>- [Refund rules](https://example.com/refunds): when deposits are returned</th><td>Ordinary pages are fine if there's no Markdown copy</td></tr>
+</tbody></table>
+<ol>
+<li>Choose 5 to 20 pages. If you list all 300, you've rebuilt the sitemap.</li>
+<li>Write a real description after each link. "Documentation" tells nobody anything. "Every error code and what to do about it" does.</li>
+<li>Save it as llms.txt, in plain text. Word will add formatting that breaks it.</li>
+<li>Upload it to the top folder of your site, beside robots.txt.</li>
+<li>Open yoursite.com/llms.txt in a private window. You should see text, and not your normal "page not found" page.</li>
+<li>Link to it from your documents. The proposal has a tag for this, rel="describedby", which your developer can add to the page header.</li>
+</ol>
+<p>If your documents live in a subfolder, the file can live there too, at /docs/llms.txt, and cover only that part.</p>
+<p>What about an llms.txt file generator? There are plenty of plugins and free websites that will build one. They save typing, but choosing the pages is the only part with any value, and that's the part a generator can't do for you. If you use one, expect to delete a lot of what it gives you.</p>
+
+<h2>Three ways it can hurt you</h2>
+<p>The file is low risk, but it isn't no risk.</p>
+<ul>
+<li>It goes stale. You drop a product in June, and in October an AI tool is still telling people about it with your file as its source. Put a reminder in the calendar, or keep prices, stock and dates out of it.</li>
+<li>It's public. Anyone can read it, competitors included. Don't list a staging site or an unlinked price list and assume only robots will see it.</li>
+<li>Somebody could tamper with it. An agent may treat the file as guidance on what to do next, and the largest research visitor in the Ahrefs data appeared to be checking for exactly that kind of abuse. Limit who can edit it, as you would with code.</li>
+</ul>
+
+<h2>How to see whether anyone reads yours</h2>
+<p>Google Analytics won't tell you, because most robots don't run its code. Ask your hosting company or developer for the raw access logs for the last 30 days and search them for "llms.txt". You'll get a list of visits with a name attached to each.</p>
+<p>Ignore SEO tools and your own visits. Look for names such as Claude-Code, ChatGPT-User or OAI-SearchBot. If there are none after three months, stop maintaining the file and delete it. If there are plenty, look at which pages they opened next, because that's the best clue you'll get to what your customers' tools are trying to find.</p>
+
+<h2>What to do with the half hour instead</h2>
+<p>For most small businesses, the following will do more for you in Google and in AI answers than any special file.</p>
+<ol>
+<li>Pick the question customers ask most on the phone. Check whether your site answers it, in words, near the top of a page. Often it doesn't.</li>
+<li>Look for facts trapped in pictures and PDFs: opening hours, price lists, menus, service areas. Type them out as text.</li>
+<li>Search your business name and see whether your address, hours and phone number match everywhere they appear.</li>
+<li>Open robots.txt and make sure nobody blocked the crawlers you want.</li>
+</ol>
+<p>This works in any country and in any language you sell in. If half your customers in Sharjah search in Arabic, an Arabic page that answers their question beats an English file that no person will ever see.</p>
+<p>The differences between ordinary search, answer boxes and AI assistants are set out in our <a href="/guide-seo-aeo-geo.html">SEO vs AEO vs GEO guide</a>, and the <a href="/found-first.html">Found First page</a> has a free note on making one page serve all three.</p>
+<p>Check back on this in six months or so. If one of the big AI companies announces that it reads llms.txt for its answers, the advice for shops and clinics changes that day, and it'll still take you 20 minutes.</p>
