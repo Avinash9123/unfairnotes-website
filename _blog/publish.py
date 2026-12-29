@@ -5,10 +5,10 @@ Checks every post, renders blog/<slug>.html, the blog index pages and sitemap.xm
 import re,json,html,sys,pathlib,datetime,urllib.parse
 from PIL import Image
 S=pathlib.Path(__file__).resolve().parent.parent; D=S/'_blog/posts'; BASE='https://unfairnotes.online/'; e=html.escape
-PACKS={'morning-numbers':('Morning Numbers','What to check each day, in what order, and what to do next.','#fd6038'),'first-pitch':('First Pitch','What to say first, what to ask, and how to answer "it\'s too expensive".','#66bfff'),
-'ad-money':('Ad Money','How much to spend, what to track and when to stop an ad.','#3fb77a'),'found-first':('Found First','How to show up in Google, AI answers and chat assistants.','#8f7bff'),
-'cold-open':('Cold Open','How to write to strangers and get a reply.','#ff9d5c'),'say-it-once':('Say It Once','How to write and speak so people act the first time.','#ffb3c7'),
-'good-eye':('Good Eye','How to brief, judge and improve design without being a designer.','#7fd6c9'),'worth-following':('Worth Following','What to post, how often, and how to know it works.','#ffcf5c')}
+PACKS={'morning-numbers':('Build a Daily Numbers Dashboard in an Hour','What to check each day, in what order, and what to do next.','#fd6038'),'first-pitch':('Turn First Meetings into Second Meetings','What to say first, what to ask, and how to answer "it\'s too expensive".','#66bfff'),
+'ad-money':('Find an Ad That Makes Profit','How much to spend, what to track and when to stop an ad.','#3fb77a'),'found-first':('Get Your Business Named by Google and ChatGPT','How to show up in Google, AI answers and chat assistants.','#8f7bff'),
+'cold-open':('Book Sales Calls with Cold Email','How to write to strangers and get a reply.','#ff9d5c'),'say-it-once':('Get a Clear Yes from Senior People','How to write and speak so people act the first time.','#ffb3c7'),
+'good-eye':('Get Good Designs Without Being a Designer','How to brief, judge and improve design without being a designer.','#7fd6c9'),'worth-following':('Plan a Month of Instagram in One Afternoon','What to post, how often, and how to know it works.','#ffcf5c')}
 BAN=['delve','tapestry','testament to','pivotal','ever-evolving','evolving landscape','fast-paced world','game-changer','game changer','unlock the power','in conclusion','groundbreaking','seamless','let\'s dive','dive into','it is important to note','it\'s important to note','at its core','look no further','in today\'s','underscore','\u2014','revolutionize','supercharge','navigate the']
 txt=lambda h:html.unescape(re.sub(r'\s+',' ',re.sub('<[^>]+>',' ',h))).strip()
 words=lambda t:re.findall(r"[\w₹$%’'.,-]*\w[\w%’'-]*",t)
