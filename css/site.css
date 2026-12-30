@@ -123,3 +123,5 @@ article.prose{max-width:760px;margin-inline:auto}article.prose p,article.prose l
 @media(max-width:350px){header .brand{font-size:.9rem}header select{max-width:70px}}
 @media(max-width:389px){header .wrap{gap:0 2px;width:calc(100% - 28px)}header .brand{font-size:.95rem}header .mk{width:25px;height:22px;margin-right:4px}header select{max-width:70px;padding:0 6px}header .menu{padding:0 8px}}
 @media(max-width:340px){header .brand{font-size:.8rem}header .mk{width:20px;height:17px}}
+
+.reach{margin-top:14px}.reach a{display:inline-flex;min-height:44px;align-items:center;color:inherit;overflow-wrap:anywhere}
