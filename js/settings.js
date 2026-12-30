@@ -1,6 +1,6 @@
 /* The only file to edit for prices, the coupon and checkout.
-   The n8n checkout workflow holds its own copy of the prices and the coupon.
-   If you change them here, change them there too: the workflow decides what is charged.
+   The checkout program on AWS holds its own copy of the prices and the coupon.
+   If you change them here, change them there too: the program decides what is charged.
    While checkout is empty, the cart works but says that checkout opens soon. */
 window.UNFAIR = {
   prices: {
@@ -9,7 +9,8 @@ window.UNFAIR = {
     US: { label: "US and everywhere else ($)", sign: "$",    pack: 39,  full: 249,  locale: "en-US" }
   },
   coupons: { PICK5: { off: 20, min: 5 } },
-  checkout: "",
+  checkout: "https://br6q7zt6bivlycayu7iv6hufai0dhnwp.lambda-url.ap-southeast-2.on.aws/checkout",
+  payIn: ["IN"], // regions that can pay. The checkout program has its own list too.
   items: {
     "cold-open": [
         "Book Sales Calls with Cold Email",

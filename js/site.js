@@ -73,14 +73,17 @@
   }));
   addEventListener('storage', e => { if (e.key === 'un-cart') { cart = load(); drawCart(); } });
   if ($('#c-form')) {
-    if (!cfg.checkout) $('#c-err').textContent = 'Checkout opens soon. You can fill your cart now, and it stays saved on this device.';
+    const hold = () => !cfg.checkout ? 'Checkout opens soon. You can fill your cart now, and it stays saved on this device.'
+      : cfg.payIn.includes(region.value) ? '' : 'We can only take payments from India right now. If you pay with an Indian bank or UPI, choose India at the top of the page. Otherwise write to hello@unfairnotes.online.';
+    const tell = () => { $('#c-err').textContent = hold(); };
+    region.addEventListener('change', tell); setTimeout(tell);
     const apply = () => { code = $('#c-code').value.trim().toUpperCase(); save(); $('#c-code').value = code; };
     $('#c-apply').addEventListener('click', apply);
     $('#c-code').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); apply(); } });
     $('#c-form').addEventListener('submit', async e => {
       e.preventDefault(); const mail = $('#c-email'), err = $('#c-err'), pay = $('#c-pay'); err.textContent = '';
       if (!mail.value.trim() || !mail.checkValidity()) { err.textContent = 'Enter the email address where we should send your files.'; mail.focus(); return; }
-      if (!cfg.checkout) { err.textContent = 'Checkout opens soon. Your cart is saved on this device.'; return; }
+      if (hold()) { tell(); return; }
       pay.disabled = true; pay.textContent = 'Opening payment…';
       try {
         const t = totals(), r = await fetch(cfg.checkout, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: cart, code: t.ok ? code : '', region: region.value, email: mail.value.trim(), shown: t.total }) }), d = await r.json();
